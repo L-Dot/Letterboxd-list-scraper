@@ -238,17 +238,20 @@ def scrape_film(film_html, not_found):
     stats_soup = BeautifulSoup(r.content, 'lxml')
 
     # Get number of people that have watched the movie
-    watches = stats_soup.find('a', {'class': 'has-icon icon-watched icon-16 tooltip'})["title"]
+    watches = stats_soup.find('div', {'class': '-watches'})
+    watches = watches.find('a', {'class': 'tooltip'})["title"]
     watches = re.findall(r'\d+', watches)    # Find the number from string
     film_dict["Watches"] = int(''.join(watches))          # Filter out commas from large numbers
 
     # Get number of film appearances in lists
-    list_appearances = stats_soup.find('a', {'class': 'has-icon icon-list icon-16 tooltip'})["title"]
-    list_appearances = re.findall(r'\d+', list_appearances) 
+    list_appearances = stats_soup.find('div', {'class': '-lists'})
+    list_appearances = list_appearances.find('a', {'class': 'tooltip'})["title"]
+    list_appearances = re.findall(r'\d+', list_appearances)
     film_dict["List_appearances"] = int(''.join(list_appearances))
 
     # Get number of people that have liked the movie
-    likes = stats_soup.find('a', {'class': 'has-icon icon-like icon-liked icon-16 tooltip'})["title"]
+    likes = stats_soup.find('div', {'class': '-likes'})
+    likes = stats_soup.find('a', {'class': 'tooltip'})["title"]
     likes = re.findall(r'\d+', likes)
     film_dict["Likes"] = int(''.join(likes))
 
